@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Pembayaran - Legolas Life</title>
+  <style>
+    body { margin:0; font-family:Arial; background:linear-gradient(to bottom, black, #001f4d); color:white; padding:20px; }
+    .card { background:rgba(255,255,255,0.1); padding:20px; border-radius:10px; max-width:400px; margin:auto; }
+    h1 { text-align:center; }
+    .method { margin:10px 0; }
+    button {
+      margin-top:20px; padding:10px 15px; background:#007bff;
+      border:none; color:white; border-radius:5px; cursor:pointer; width:100%;
+    }
+    a { display:block; margin-top:20px; color:#4da6ff; text-align:center; }
+  </style>
+</head>
+<body>
+  <h1>Pilih Metode Pembayaran</h1>
+  <div class="card">
+    <form id="paymentForm">
+      <div class="method">
+        <input type="radio" name="paymethod" value="transfer" required> 🏦 Transfer Bank
+      </div>
+      <div class="method">
+        <input type="radio" name="paymethod" value="kartu"> 💳 Kartu Kredit
+      </div>
+      <div class="method">
+        <input type="radio" name="paymethod" value="ewallet">📱 E-Wallet
+      </div>
+      <button type="submit">Konfirmasi Pembelian</button>
+    </form>
+    
+    <a href="home.html">⬅️ Kembali ke Home</a>
+  </div>
+
+<script>
+document.getElementById("paymentForm").addEventListener("submit", e=>{
+  e.preventDefault();
+  const method = document.querySelector('input[name="paymethod"]:checked').value;
+  if(method==="transfer"){ window.location.href="transfer.html"; }
+  if(method==="kartu"){ window.location.href="kartu.html"; }
+  if(method==="ewallet"){ window.location.href="ewallet.html"; }
+});
+</script>
+</body>
+</html>

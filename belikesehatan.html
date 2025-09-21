@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Beli Asuransi Kesehatan</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="wrap"><div class="logo"><h1>Legolas Life</h1></div></header>
+<main class="wrap">
+  <div class="form-wrap">
+    <h2>Pembelian Asuransi Kesehatan</h2>
+    <form id="healthForm">
+      <input id="age" placeholder="Umur"><br>
+      <label><input type="checkbox" id="smoke"> Perokok</label><br>
+      <label><input type="checkbox" id="hipertensi"> Hipertensi</label><br>
+      <label><input type="checkbox" id="diabetes"> Diabetes</label><br>
+      <button type="submit" class="btn-primary">Hitung Premi</button>
+    </form>
+  </div>
+</main>
+
+<script src="js/app.js"></script>
+<script>
+document.getElementById("healthForm").addEventListener("submit", e=>{
+  e.preventDefault();
+  const age = +document.getElementById("age").value;
+  const premi = calcHealthPremium(age,
+    document.getElementById("smoke").checked,
+    document.getElementById("hipertensi").checked,
+    document.getElementById("diabetes").checked);
+  localStorage.setItem("pendingOrder", JSON.stringify({product:"Asuransi Kesehatan", price:premi}));
+  window.location.href="checkout.html";
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Asuransi Mobil - Legolas Life</title>
+  <style>
+    body {
+      margin:0;
+      font-family:Arial, sans-serif;
+      background:linear-gradient(to bottom, black, #001f4d);
+      color:white;
+      padding:20px;
+    }
+    .card {
+      background:rgba(255,255,255,0.1);
+      padding:20px;
+      border-radius:10px;
+      max-width:600px;
+      margin:auto;
+    }
+    label { display:block; margin-top:10px; }
+    input, select {
+      width:100%; padding:8px; margin-top:5px; border-radius:5px; border:none;
+    }
+    input[type="file"] { background:#fff; color:black; }
+    button {
+      margin-top:20px; padding:10px; background:#007bff; border:none; color:white;
+      border-radius:5px; cursor:pointer; width:100%;
+    }
+  </style>
+</head>
+<body>
+  <h1>Detail Asuransi Mobil</h1>
+  <div class="card">
+    <form id="mobilForm">
+  <label>Merk Mobil</label>
+  <input type="text" name="merk" required>
+
+  <label>Jenis Mobil</label>
+  <input type="text" name="jenis" required>
+
+  <label>Tahun Pembuatan</label>
+  <input type="number" id="tahun" name="tahun" min="1900" max="2025" required>
+
+  <label>Harga Mobil</label>
+  <input type="number" id="harga" name="harga" required>
+
+  <label>Nomor Plat Mobil</label>
+  <input type="text" name="plat" required>
+
+  <label>Nomor Mesin</label>
+  <input type="text" name="mesin" required>
+
+  <label>Nomor Rangka</label>
+  <input type="text" name="rangka" required>
+
+  <label>Nama Pemilik</label>
+  <input type="text" name="pemilik" required>
+
+  <label>Upload Foto Mobil</label>
+  <p>Tampak depan</p>
+  <input type="file" name="foto_depan" accept="image/*" required>
+  <p>Tampak belakang</p>
+  <input type="file" name="foto_belakang" accept="image/*" required>
+  <p>Tampak kiri</p>
+  <input type="file" name="foto_kiri" accept="image/*" required>
+  <p>Tampak kanan</p>
+  <input type="file" name="foto_kanan" accept="image/*" required>
+  <p>Dashboard</p>
+  <input type="file" name="foto_dashboard" accept="image/*" required>
+  <p>Mesin</p>
+  <input type="file" name="foto_mesin" accept="image/*" required>
+
+  <!-- Hasil premi -->
+  <p id="premi" style="margin-top:15px; font-weight:bold; color:yellow;"></p>
+
+  <button type="submit">Checkout</button>
+</form>
+
+  </div>
+
+ <script>
+function hitungPremi() {
+  const tahun = parseInt(document.getElementById("tahun").value);
+  const harga = parseFloat(document.getElementById("harga").value);
+  const tahunSekarang = new Date().getFullYear();
+
+  if (!tahun || !harga) return;
+
+  const umur = tahunSekarang - tahun;
+  let premi = 0;
+
+  if (umur >= 0 && umur <= 3) {
+    premi = 0.025 * harga;
+  } else if (umur > 3 && umur <= 5 && harga < 200000000) {
+    premi = 0.04 * harga;
+  } else if (umur > 3 && umur <= 5 && harga >= 200000000) {
+    premi = 0.03 * harga;
+  } else if (umur > 5) {
+    premi = 0.05 * harga;
+  }
+
+  document.getElementById("premi").textContent = 
+    "Premi Asuransi Per Tahun: Rp " + premi.toLocaleString("id-ID");
+}
+
+document.getElementById("tahun").addEventListener("input", hitungPremi);
+document.getElementById("harga").addEventListener("input", hitungPremi);
+
+document.getElementById("mobilForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  alert("Data mobil berhasil disimpan. Silakan lanjut ke pembayaran.");
+  window.location.href="pembayaran.html";
+});
+</script>
+
+</body>
+</html>

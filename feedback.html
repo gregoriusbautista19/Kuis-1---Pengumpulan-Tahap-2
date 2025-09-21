@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Feedback - Legolas Life</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="wrap">
+    <div class="logo"><h1>Legolas Life</h1></div>
+  </header>
+
+  <main class="wrap">
+    <h2>Beri Komentar & Rating Anda</h2>
+    <form id="feedbackForm" class="form-wrap">
+      <input type="text" id="nama" placeholder="Nama Lengkap" required><br>
+      <input type="email" id="email" placeholder="Email" required><br>
+      <textarea id="komentar" placeholder="Tulis komentar Anda" required></textarea><br>
+
+      <label for="rating">Rating:</label>
+      <div id="rating" class="rating">
+        <input type="radio" name="bintang" value="1"> ⭐
+        <input type="radio" name="bintang" value="2"> ⭐⭐
+        <input type="radio" name="bintang" value="3"> ⭐⭐⭐
+        <input type="radio" name="bintang" value="4"> ⭐⭐⭐⭐
+        <input type="radio" name="bintang" value="5"> ⭐⭐⭐⭐⭐
+      </div>
+
+      <button type="submit" class="btn-primary">Kirim Feedback</button>
+    </form>
+
+    <p id="msg"></p>
+  </main>
+
+  <script>
+  document.getElementById("feedbackForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    window.location.href = "feedback-success.html"; 
+  });
+</script>
+
+</body>
+</html>

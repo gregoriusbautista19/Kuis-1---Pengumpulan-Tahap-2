@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>E-Wallet - Legolas Life</title>
+  <style>
+    body { margin:0; font-family:Arial; background:linear-gradient(to bottom, black, #001f4d); color:white; padding:20px; }
+    .card { background:rgba(255,255,255,0.1); padding:20px; border-radius:10px; max-width:400px; margin:auto; }
+    select, button { width:100%; padding:10px; margin:10px 0; border-radius:5px; border:none; }
+    button { background:#007bff; color:white; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <h1>E-Wallet</h1>
+  <div class="card">
+    <form onsubmit="event.preventDefault(); window.location.href='success.html';">
+      <label>Pilih E-Wallet</label>
+      <select required>
+        <option value="">--Pilih--</option>
+        <option value="ovo">OVO</option>
+        <option value="gopay">GoPay</option>
+        <option value="dana">DANA</option>
+      </select>
+      <label>Nomor HP</label>
+      <input type="text" placeholder="08xxxxxxxxxx" required>
+      <button type="submit">Konfirmasi Pembelian</button>
+    </form>
+  </div>
+</body>
+</html>

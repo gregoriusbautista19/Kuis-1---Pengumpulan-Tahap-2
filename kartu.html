@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Kartu Kredit - Legolas Life</title>
+  <style>
+    body { margin:0; font-family:Arial; background:linear-gradient(to bottom, black, #001f4d); color:white; padding:20px; }
+    .card { background:rgba(255,255,255,0.1); padding:20px; border-radius:10px; max-width:400px; margin:auto; }
+    input, button { width:100%; padding:10px; margin:10px 0; border-radius:5px; border:none; }
+    button { background:#007bff; color:white; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <h1>Kartu Kredit</h1>
+  <div class="card">
+    <form onsubmit="event.preventDefault(); window.location.href='success.html';">
+      <label>Nomor Kartu Kredit</label>
+      <input type="text" placeholder="16 digit" required>
+      <label>Nama Pemegang</label>
+      <input type="text" placeholder="Nama sesuai kartu" required>
+      <label>CVV</label>
+      <input type="text" placeholder="3 digit" required>
+      <button type="submit">Konfirmasi Pembelian</button>
+    </form>
+  </div>
+</body>
+</html>

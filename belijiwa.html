@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Beli Asuransi Jiwa</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="wrap"><div class="logo"><h1>Legolas Life</h1></div></header>
+<main class="wrap">
+  <div class="form-wrap">
+    <h2>Pembelian Asuransi Jiwa</h2>
+    <form id="lifeForm">
+      <input id="age" placeholder="Umur"><br>
+      <input id="coverage" placeholder="Nilai Pertanggungan (contoh: 500000000)"><br>
+      <button type="submit" class="btn-primary">Hitung Premi</button>
+    </form>
+  </div>
+</main>
+
+<script src="js/app.js"></script>
+<script>
+document.getElementById("lifeForm").addEventListener("submit", e=>{
+  e.preventDefault();
+  const age = +document.getElementById("age").value;
+  const coverage = +document.getElementById("coverage").value;
+  const premi = calcLifePremium(age, coverage);
+  localStorage.setItem("pendingOrder", JSON.stringify({product:"Asuransi Jiwa", price:premi}));
+  window.location.href="checkout.html";
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Legolas Life - Home</title>
+  <link rel="stylesheet" href="css/style.css">
+  <div id="userInfo"></div>
+
+</head>
+<body>
+  <!-- Logo Legolas Life -->
+<div class="logo-container">
+  <img src="css/assets/WhatsApp Image 2025-09-21 at 21.50.28_a07f1140.jpg" alt="Legolas Life Logo" class="logo">
+</div>
+
+  <header>
+    <h1>Legolas Life Insurance</h1>
+  </header>
+
+  <div class="container">
+    <h2>Welcome to Legolas Life</h2>
+    <p>Marketplace produk asuransi terpercaya. Pilih jenis asuransi sesuai kebutuhan Anda.</p>
+
+    <h3>Produk Kami</h3>
+    <ul>
+    <div class="products">
+  <div class="product-card">
+    <img src="css/assets/cq5dam.web.1680.1000.jpeg" alt="Asuransi Kesehatan">
+    <h4>Asuransi Kesehatan</h4>
+     <a href="kesehatan.html"><button>Lihat Detail</button></a>
+  </div>    
+
+  <div class="product-card">
+    <img src="css/assets/6184c7b58ad70-ilustrasi-naik-mobil-bersama-keluarga_663_372.jpg" alt="Asuransi Mobil">
+    <h4>Asuransi Mobil</h4>
+    <a href="mobil.html"><button>Lihat Detail</button></a>
+  </div>
+
+  <div class="product-card">
+    <img src="css/assets/14478-ilustrasi-menjaga-kedamaian-dalam-hidup-pixabayatnoname-13.webp" alt="Asuransi Jiwa">
+    <h4>Asuransi Jiwa</h4>
+   <a href="jiwa.html"><button>Lihat Detail</button></a>
+  </div>
+</div>
+
+    </ul>
+  </div>
+
+
+<div class="faq">
+  <h2>Tentang Kami</h2>
+
+  <div class="faq-item">
+    <h4>Apa itu Legolas Life?</h4>
+    <p>
+      Legolas Life adalah marketplace produk asuransi terpercaya yang membantu Anda melindungi kesehatan, jiwa, dan kendaraan. Kami hadir untuk membuat perlindungan lebih mudah, cepat, dan aman.
+    </p>
+  </div>
+
+  <div class="faq-item">
+    <h4>Bagaimana cara membeli asuransi?</h4>
+    <p>
+      Cukup login, pilih produk asuransi yang diinginkan, lalu lakukan pembayaran. Semua langkah dibuat sederhana agar Anda nyaman dan tidak bingung.
+    </p>
+  </div>
+
+  <div class="faq-item">
+    <h4>Apakah pembayaran aman?</h4>
+    <p>
+      Ya, semua pembayaran dilakukan melalui sistem yang terenkripsi sehingga data Anda tetap aman dan terlindungi.
+    </p>
+  </div>
+
+  <div class="faq-item">
+    <h4>Apa saja keunggulan Legolas Life?</h4>
+    <p>
+   Kalkulator premi instan untuk menghitung biaya sesuai kebutuhan.<br>
+   Update zona merah & layanan kesehatan secara real-time.<br>    Testimoni dan rating dari pelanggan yang puas.<br>
+   Customer Service siap membantu melalui WhatsApp, email, atau telepon.<br>
+   Feedback mudah, kritik dan saran membantu kami menjadi lebih baik.
+    </p>
+  </div>
+
+  <div class="faq-item">
+    <h4>Komitmen Legolas Life</h4>
+    <p>
+      Kami percaya perlindungan yang baik harus mudah diakses dan dapat diandalkan. Bergabunglah sekarang dan rasakan kemudahan serta keamanan perlindungan dari Legolas Life.
+    </p>
+  </div>
+</div>
+
+
+ <button onclick="window.location.href='feedback.html'" class="btn-feedback">
+    Beri Feedback
+  </button>
+
+<div class="customer-service">
+  <h2>Butuh Bantuan?</h2>
+  <p>Tim Customer Service Legolas Life siap membantu Anda</p>
+   <button onclick="window.location.href='contact.html'" class="btn-primary">
+    Hubungi Kami
+  </button>
+</section>
+</div>
+
+<footer>
+  <div class="payment-methods">
+    <h4>Metode Pembayaran</h4>
+    <img src="css/assets/png-transparent-visa-debit-card-credit-card-logo-mastercard-visa-text-trademark-logo.png" alt="Visa">
+    <img src="css/assets/MasterCard-Logo-1979-1990.png" alt="Mastercard">
+    <img src="css/assets/gopay-logo-png-image-116028322507aghix6u4a.png" alt="GoPay">
+    <img src="css/assets/logo-ovo-pay.png" alt="OVO">
+  </div>
+
+  <div class="social-media">
+    <h4>Ikuti Kami</h4>
+    <a href="#"><img src="css/assets/facebook.png" alt="Facebook"></a>
+    <a href="#"><img src="css/assets/Instagram-Logo.png" alt="Instagram"></a>
+    <a href="#"><img src="css/assets/Twitter-Emblem.png" alt="Twitter"></a>
+    <a href="#"><img src="css/assets/1248887.png" alt="LinkedIn"></a>
+  </div>
+
+  <p class="copyright">© 2025 Legolas Life. All rights reserved.</p>
+</footer>
+
+<section class="histori-ringkas">
+  <h2>Histori Pembelian Terbaru</h2>
+  <table id="ringkasTable">
+    <thead>
+      <tr>
+        <th>Produk</th>
+        <th>Tanggal</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+  <a href="histori.html">Lihat Semua Histori ➡️</a>
+</section>
+
+<script>
+const histori = JSON.parse(localStorage.getItem("histori")) || [];
+const tbodyRingkas = document.querySelector("#ringkasTable tbody");
+
+histori.slice(-3).reverse().forEach(item=>{
+  const tr = document.createElement("tr");
+  tr.innerHTML = `
+    <td>${item.produk}</td>
+    <td>${item.tanggal}</td>
+    <td>${item.status}</td>
+  `;
+  tbodyRingkas.appendChild(tr);
+});
+</script>
+
+
+<script src="app.js"></script>
+
+<script>
+const user = JSON.parse(localStorage.getItem("loggedInUser"));
+if(user){
+
+  const header = document.querySelector("header");
+  if(header){
+    const greetDiv = document.createElement("div");
+    greetDiv.innerHTML = `Halo, <b>${user.fullname}</b> | <button id="logout">Logout</button>`;
+    greetDiv.style.marginLeft = "auto"; 
+    header.appendChild(greetDiv);
+  }
+
+  document.addEventListener("click", (e)=>{
+    if(e.target && e.target.id === "logout"){
+      localStorage.removeItem("loggedInUser");
+      window.location.href = "login.html";
+    }
+  });
+}else{
+  window.location.href = "login.html";
+}
+</script>
+    
+</body>
+</html>

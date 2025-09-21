@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Transfer Bank - Legolas Life</title>
+  <style>
+    body { margin:0; font-family:Arial; background:linear-gradient(to bottom, black, #001f4d); color:white; padding:20px; }
+    .card { background:rgba(255,255,255,0.1); padding:20px; border-radius:10px; max-width:400px; margin:auto; }
+    input, button { width:100%; padding:10px; margin:10px 0; border-radius:5px; border:none; }
+    button { background:#007bff; color:white; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <h1>Transfer Bank</h1>
+  <div class="card">
+    <form onsubmit="event.preventDefault(); window.location.href='success.html';">
+      <label>Masukkan Virtual Account</label>
+      <input type="text" placeholder="Contoh: 1234567890" required>
+      <button type="submit">Konfirmasi Pembelian</button>
+    </form>
+  </div>
+</body>
+</html>

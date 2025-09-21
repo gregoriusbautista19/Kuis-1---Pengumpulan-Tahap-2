@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Menu Utama - Legolas Life</title>
+</head>
+<body>
+  <h1>Menu Utama</h1>
+  <div id="userInfo"></div>
+  <p><a href="index.html">Home</a> | <a href="#" id="logout">Logout</a></p>
+
+<script>
+const user=JSON.parse(localStorage.getItem("loggedInUser"));
+if(user){
+  document.getElementById("userInfo").textContent="Halo, "+user.fullname;
+}else{
+  window.location.href="login.html";
+}
+document.getElementById("logout").addEventListener("click",()=>{
+  localStorage.removeItem("loggedInUser");
+  window.location.href="login.html";
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to bottom, #ffffff 0%, #0458ac 100%);
+    color: #000000; 
+}
+
+
+header {
+    padding: 20px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+nav a {
+    color: #00bfff; 
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #1e90ff;
+}
+
+.container {
+    max-width: 800px;
+    margin: 50px auto;
+    padding: 20px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 10px;
+    box-shadow: 0px 0px 10px rgba(0,0,0,0.6);
+}
+
+input, button {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 6px;
+    border: none;
+    font-size: 14px;
+}
+
+input {
+    background: rgba(255,255,255,0.1);
+    color: white;
+}
+
+button {
+    background: #00bfff;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1e90ff;
+}
+
+.products {
+    display: flex;
+    justify-content: center;  
+    align-items: stretch;     
+    gap: 30px;                 
+    margin-top: 30px;
+    flex-wrap: nowrap;         
+}
+
+.product-card {
+    background: rgba(255,255,255,0.05);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    width: 250px;              
+    height: 320px;             
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.product-card img {
+    width: 100%;
+    height: 150px;            
+    object-fit: cover;       
+    border-radius: 8px;
+}
+
+.product-card h4 {
+    margin: 15px 0 5px;
+    color: #00bfff;
+}
+
+.product-card a {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 6px;
+    background: #00bfff;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.product-card a:hover {
+    background: #1e90ff;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 0px 15px rgba(0,0,0,0.5);
+}
+
+.customer-service {
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+    margin-top: 50px;
+}
+
+.customer-service h2 {
+    color: #000000;
+    margin-bottom: 10px;
+}
+
+.customer-service a {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: #00bfff;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.customer-service a:hover {
+    background: #1e90ff;
+}
+
+footer {
+    color: #ddd;
+    padding: 30px 20px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.payment-methods img {
+    width: 60px;
+    margin: 10px;
+    vertical-align: middle;
+}
+
+.social-media img {
+    width: 40px;
+    margin: 10px;
+    vertical-align: middle;
+}
+
+footer h4 {
+    color: #000000;
+    margin-top: 15px;
+}
+
+footer .copyright {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #aaa;
+}
+
+header, .container, .testimonials, .faq, .customer-service, footer {
+    color: #000000;
+}
+
+.logo-container {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.logo {
+  width: 150px;  
+  height: auto;
+}
+
+.testimonial {
+  background: rgba(255,255,255,0.05);
+  padding: 15px;
+  margin: 15px 0;
+  border-radius: 10px;
+  color: white;
+}
+
+.stars {
+  font-size: 18px;
+  color: gold;
+}
+
+.btn-feedback {
+  margin-top: 5px;
+  padding: 5px 5px;
+  background: linear-gradient(90deg, #007bff, #0056b3);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.btn-feedback:hover {
+  background: linear-gradient(90deg, #0056b3, #003f7f);
+}
+
+.success-message {
+  text-align: center;
+  padding: 40px;
+  color: white;
+}
+
+.success-message h2 {
+  color: lightgreen;
+  margin-bottom: 15px;
+}
+
+.contact {
+  text-align: center;
+  color: white;
+  padding: 30px;
+}
+
+.contact-options {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.contact-btn {
+  display: inline-block;
+  padding: 12px 20px;
+  background: linear-gradient(90deg, #007bff, #0056b3);
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.contact-btn:hover {
+  background: linear-gradient(90deg, #0056b3, #003f7f);
+}
+

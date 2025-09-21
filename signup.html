@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Sign Up - Legolas Life</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(to bottom, black, #001f4d); /* sama kaya home */
+      color: white;
+    }
+    .form-container {
+      background: rgba(255,255,255,0.1);
+      padding: 20px;
+      border-radius: 10px;
+      width: 300px;
+    }
+    input, button {
+      width: 100%;
+      margin: 5px 0;
+      padding: 10px;
+      border-radius: 5px;
+      border: none;
+    }
+    button {
+      background: #007bff;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Sign Up</h2>
+    <form id="signupForm">
+      <input id="fullname" placeholder="Nama Lengkap" required><br>
+      <input id="email" placeholder="Email (harus @gmail.com)" required><br>
+      <input id="phone" placeholder="No. HP (12 digit)" required><br>
+      <input id="password" type="password" placeholder="Password (8 karakter)" required><br>
+      <input id="confirmPassword" type="password" placeholder="Konfirmasi Password" required><br>
+      <button type="submit">Daftar</button>
+    </form>
+    <p id="signupMsg"></p>
+    <p>Sudah punya akun? <a href="login.html" style="color:lightblue">Login</a></p>
+  </div>
+
+<script>
+document.getElementById("signupForm").addEventListener("submit", e=>{
+  e.preventDefault();
+  const fullname = document.getElementById("fullname").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const password = document.getElementById("password").value.trim();
+  const confirmPassword = document.getElementById("confirmPassword").value.trim();
+  const msg = document.getElementById("signupMsg");
+
+  if(/\d/.test(fullname)){ msg.textContent="Nama tidak boleh mengandung angka"; return; }
+  if(!/^[a-zA-Z0-9._%+-]+@gmail\.com$/.test(email)){ msg.textContent="Email harus @gmail.com"; return; }
+  if(!/^\d{12}$/.test(phone)){ msg.textContent="No HP harus 12 digit angka"; return; }
+  if(password.length !== 8){ msg.textContent="Password harus 8 karakter"; return; }
+  if(password !== confirmPassword){ msg.textContent="Konfirmasi password tidak sesuai"; return; }
+
+  let users = JSON.parse(localStorage.getItem("users")||"[]");
+  if(users.find(u=>u.email===email)){ msg.textContent="Email sudah terdaftar"; return; }
+
+  users.push({fullname,email,password});
+  localStorage.setItem("users",JSON.stringify(users));
+
+  msg.textContent="✅ Pendaftaran berhasil! kembali ke Home...";
+  setTimeout(()=> window.location.href="index.html",1500);
+});
+</script>
+</body>
+</html>

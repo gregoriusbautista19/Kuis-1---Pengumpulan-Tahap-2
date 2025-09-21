@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Berhasil - Legolas Life</title>
+  <style>
+    body { margin:0; font-family:Arial; background:linear-gradient(to bottom, black, #001f4d); color:white; display:flex; justify-content:center; align-items:center; height:100vh; text-align:center; }
+    .card { background:rgba(255,255,255,0.1); padding:30px; border-radius:10px; }
+    a { color:#4da6ff; display:block; margin-top:20px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🎉 Selamat Bergabung!</h1>
+    <p>Terima kasih telah memilih produk asuransi Legolas Life.<br>
+    Perlindungan terbaik kini bersama Anda.</p>
+    <a href="home.html">⬅️ Kembali ke Home</a>
+  </div>
+
+  <script>
+const pembelian = {
+  produk: "Asuransi Mobil", // bisa diganti sesuai produk
+  jenis: "Toyota Avanza",   // bisa dari input form
+  tanggal: new Date().toISOString().split("T")[0],
+  harga: 5000000,           // dari hasil perhitungan premi
+  status: "Lunas"
+};
+
+let histori = JSON.parse(localStorage.getItem("histori")) || [];
+histori.push(pembelian);
+localStorage.setItem("histori", JSON.stringify(histori));
+</script>
+
+</body>
+</html>

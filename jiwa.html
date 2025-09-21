@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Asuransi Jiwa - Legolas Life</title>
+  <style>
+    body {
+      margin:0;
+      font-family:Arial, sans-serif;
+      background:linear-gradient(to bottom, black, #001f4d);
+      color:white;
+      padding:20px;
+    }
+    .card {
+      background:rgba(255,255,255,0.1);
+      padding:20px;
+      border-radius:10px;
+      max-width:600px;
+      margin:auto;
+    }
+    label { display:block; margin-top:10px; }
+    input, select {
+      width:100%; padding:8px; margin-top:5px; border-radius:5px; border:none;
+    }
+    button {
+      margin-top:20px; padding:10px; background:#007bff; border:none; color:white;
+      border-radius:5px; cursor:pointer; width:100%;
+    }
+    #premi { margin-top:15px; font-weight:bold; color:yellow; }
+  </style>
+</head>
+<body>
+  <h1>Detail Asuransi Jiwa</h1>
+  <div class="card">
+    <form id="jiwaForm">
+      <label>Nama Lengkap (sesuai KTP)</label>
+      <input type="text" id="nama" required>
+
+      <label>Tanggal Lahir</label>
+      <input type="date" id="lahir" required>
+
+      <label>Besaran Pertanggungan</label>
+      <select id="pertanggungan" required>
+        <option value="">--Pilih--</option>
+        <option value="1000000000">Rp1.000.000.000</option>
+        <option value="2000000000">Rp2.000.000.000</option>
+        <option value="3500000000">Rp3.500.000.000</option>
+        <option value="5000000000">Rp5.000.000.000</option>
+        <option value="10000000000">Rp10.000.000.000</option>
+      </select>
+
+      <!-- hasil premi -->
+      <p id="premi"></p>
+
+      <button type="submit">Checkout</button>
+    </form>
+  </div>
+
+<script>
+function hitungPremi() {
+  const lahir = document.getElementById("lahir").value;
+  const pertanggungan = parseFloat(document.getElementById("pertanggungan").value);
+
+  if(!lahir || !pertanggungan) return;
+
+  // hitung umur
+  const tglLahir = new Date(lahir);
+  const umur = new Date().getFullYear() - tglLahir.getFullYear();
+
+  // tarif m
+  let m = 0;
+  if(umur <= 30) m = 0.002;       // 0.2%
+  else if(umur <= 50) m = 0.004;  // 0.4%
+  else m = 0.01;                  // 1%
+
+  // premi bulanan
+  const premi = m * pertanggungan / 12;
+
+  document.getElementById("premi").textContent = 
+    "Premi Asuransi Per Bulan: Rp " + premi.toLocaleString("id-ID");
+}
+
+// jalankan hitung premi saat input berubah
+document.querySelectorAll("#lahir, #pertanggungan").forEach(el=>{
+  el.addEventListener("input", hitungPremi);
+});
+
+// handle submit
+document.getElementById("jiwaForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  alert("Data berhasil disimpan. Silakan lanjut ke checkout.");
+  window.location.href = "pembayaran.html"; // menuju halaman checkout
+});
+</script>
+</body>
+</html>
